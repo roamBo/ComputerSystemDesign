@@ -24,14 +24,12 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+from .custom_se_workload import CustomSEWorkload
 from gem5.resources.resource import Resource
 
-from .custom_se_workload import CustomSEWorkload
 
-
-class HelloWorldWorkload(CustomSEWorkload):
+class HelloWorkload(CustomSEWorkload):
     def __init__(self):
-        hello_world_bin = Resource("riscv-hello")
         super().__init__(
-            parameters={"binary": hello_world_bin, "arguments": []}
+            parameters={"binary": Resource("riscv-hello"), "arguments": []}
         )

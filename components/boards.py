@@ -28,8 +28,9 @@
 
 from gem5.components.boards.simple_board import SimpleBoard
 
-# SimpleBoard is a board class designed to be flexible and general. For this
-# assignment, it has been renamed to HW0RISCVBoard. Please refer to
+
+# A board class designed to be flexible and general. For this assignment, it
+# has been renamed to HW2RISCVBoard. Please refer to
 #     gem5/src/python/components/boards/simple_board.py
 # for more detailed documentation. Below is the function signature for
 # the constructor to the SimpleBoard class.
@@ -44,4 +45,4 @@ from gem5.components.boards.simple_board import SimpleBoard
 #     )
 
 
-HW1RISCVBoard = SimpleBoard
+HW2RISCVBoard = SimpleBoard
