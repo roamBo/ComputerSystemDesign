@@ -32,3 +32,4 @@ if __name__ == "__m5_main__":
     
     # Simulation completion prompt
     print("Finished simulation.")
+
