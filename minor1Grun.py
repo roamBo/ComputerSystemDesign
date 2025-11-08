@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+import os
+import sys
+
+# Add current directory to Python path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from components.boards import HW1RISCVBoard
+from components.processors import HW1MinorCPU
+from components.cache_hierarchies import HW1MESITwoLevelCache
+from components.memories import HW1DDR3_1600_8x8
+from workloads.mat_mul_workload import MatMulWorkload
+from gem5.simulate.simulator import Simulator
+
+if __name__ == "__m5_main__":
+    # Configuration: MinorCPU @ 1GHz
+    mat_size = 224
+    cpu_type = "minor"
+    freq = "1GHz"
+    
+    print("=" * 60)
+    print("Configuration: MinorCPU @ 1GHz")
+    print("Matrix size: 224x224")
+    print("Output directory: m5out (default)")
+    print("=" * 60)
+    
+    # Create hardware components
+    cpu = HW1MinorCPU()
+    cache = HW1MESITwoLevelCache()
+    memory = HW1DDR3_1600_8x8()
+
+    # Configure motherboard
+    board = HW1RISCVBoard(
+        clk_freq=freq,
+        processor=cpu,
+        cache_hierarchy=cache,
+        memory=memory
+    )
+
+    # Set workload
+    workload = MatMulWorkload(mat_size=mat_size)
+    board.set_workload(workload)
+
+    # Create simulator - use default output directory
+    simulator = Simulator(board=board, full_system=False)
+
+    # Run simulation
+    print("Starting simulation... This may take several minutes.")
+    simulator.run()
+
+    print("Simulation completed successfully!")
+    print("Results saved to default directory: m5out/")
