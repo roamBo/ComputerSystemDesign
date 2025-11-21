@@ -1,0 +1,16 @@
+graph G {
+rankdir=LR;
+"board.cache_hierarchy.ruby_system.network.routers0" [shape=Mrecord, label="R 0", style="rounded, filled", color="#000000", fillcolor="#cce6fc", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.network.routers1" [shape=Mrecord, label="R 1", style="rounded, filled", color="#000000", fillcolor="#cce6fc", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.network.routers2" [shape=Mrecord, label="R 2", style="rounded, filled", color="#000000", fillcolor="#cce6fc", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.network.routers0" -- "board.cache_hierarchy.ruby_system.network.routers1" [weight=0.5, color="#042d50", dir=forward];
+"board.cache_hierarchy.ruby_system.network.routers0" -- "board.cache_hierarchy.ruby_system.network.routers2" [weight=0.5, color="#042d50", dir=forward];
+"board.cache_hierarchy.ruby_system.network.routers1" -- "board.cache_hierarchy.ruby_system.network.routers2" [weight=0.5, color="#042d50", dir=forward];
+"board.cache_hierarchy.ruby_system.network.routers2" -- "board.cache_hierarchy.ruby_system.network.routers0" [weight=0.5, color="#042d50", dir=forward];
+"board.cache_hierarchy.ruby_system.l1_controllers" [shape=Mrecord, label=l1, style="rounded, filled", color="#000000", fillcolor="#e5bcd0", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.l1_controllers" -- "board.cache_hierarchy.ruby_system.network.routers0" [weight=1.0, color="#381526", dir=both];
+"board.cache_hierarchy.ruby_system.l2_controllers" [shape=Mrecord, label=l2, style="rounded, filled", color="#000000", fillcolor="#e5bcd0", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.l2_controllers" -- "board.cache_hierarchy.ruby_system.network.routers1" [weight=1.0, color="#381526", dir=both];
+"board.cache_hierarchy.ruby_system.directory_controllers" [shape=Mrecord, label=directory, style="rounded, filled", color="#000000", fillcolor="#e5bcd0", fontname=Arial, fontsize=14, fontcolor="#000000"];
+"board.cache_hierarchy.ruby_system.directory_controllers" -- "board.cache_hierarchy.ruby_system.network.routers2" [weight=1.0, color="#381526", dir=both];
+}
