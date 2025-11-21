@@ -128,3 +128,70 @@ class HW3O3CPU(BaseCPUProcessor):
             + self._num_fp_regs
         )
         return score
+
+
+# Big core: High-performance core based on Intel Sunny Cove architecture
+class HW3BigCore(HW3O3CPU):
+    def __init__(self):
+        # Use the big core parameters from the image
+        super().__init__(
+            width=12,           # Pipeline width
+            rob_size=352,       # Reorder buffer size
+            num_int_regs=280,   # Number of integer registers
+            num_fp_regs=224     # Number of floating-point registers
+        )
+
+# Little core: High-efficiency core based on Intel Gracemont architecture
+class HW3LittleCore(HW3O3CPU):
+    def __init__(self):
+        # Use the little core parameters from the image
+        super().__init__(
+            width=4,            # Pipeline width
+            rob_size=152,       # Reorder buffer size
+            num_int_regs=100,   # Number of integer registers
+            num_fp_regs=84      # Number of floating-point registers
+        )
+ 
+ # Medium core 0: Balanced design between big and little cores
+class HW3MediumCore0(HW3O3CPU):
+    def __init__(self):
+        # Parameters interpolated between little and big cores
+        super().__init__(
+            width=6,            # Pipeline width
+            rob_size=192,       # Reorder buffer size
+            num_int_regs=136,   # Number of integer registers
+            num_fp_regs=112    # Number of floating-point registers
+        )
+
+# Medium core 1: Moving closer to big core performance
+class HW3MediumCore1(HW3O3CPU):
+    def __init__(self):
+        # Parameters interpolated between little and big cores
+        super().__init__(
+            width=7,            # Pipeline width
+            rob_size=232,       # Reorder buffer size
+            num_int_regs=172,   # Number of integer registers
+            num_fp_regs=140    # Number of floating-point registers
+        )
+
+# Medium core 2: Further optimization for performance
+class HW3MediumCore2(HW3O3CPU):
+    def __init__(self):
+        # Parameters interpolated between little and big cores
+        super().__init__(
+            width=9,            # Pipeline width
+            rob_size=272,       # Reorder buffer size
+            num_int_regs=208,   # Number of integer registers
+            num_fp_regs=168    # Number of floating-point registers
+        )
+
+# Medium core 3: Near big core performance with reduced resources
+class HW3MediumCore3(HW3O3CPU):
+    def __init__(self):
+        # Parameters interpolated between little and big cores
+        super().__init__(
+            width=10,           # Pipeline width
+            rob_size=312,       # Reorder buffer size
+            num_int_regs=244,   # Number of integer registers
+            num_fp_regs=196    # Number of floating-point registers
+        )
